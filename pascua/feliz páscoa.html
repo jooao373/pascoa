@@ -1,0 +1,343 @@
+<!DOCTYPE html> <!-- Declara o tipo de documento como HTML5, garantindo renderização moderna -->
+<html> <!-- Início do documento HTML -->
+<head> <!-- Cabeçalho do documento contendo metadados e links externos -->
+    <meta charset="utf-8"> <!-- Define a codificação UTF-8 para acentuação correta -->
+    <title>FELIZ PASCOA</title> <!-- Título da aba do navegador -->
+    <!-- CSS incorporado: removida a dependência de style.css para facilitar distribuição em um único arquivo -->
+    <style>
+* { /* Seleciona todos os elementos da página para aplicar um reset/estilo base */
+    margin: 0; /* Remove margens padrão do navegador para consistência */
+    font-family: "Delius", cursive; /* Define a fonte padrão herdada de Google Fonts */
+    font-size: 90%; /* Ajusta o tamanho-base relativo da tipografia para melhor escala */
+}
+
+@media (max-width: 1200px){ /* Regras responsivas para telas até 1200px de largura */
+    html { /* Altera as configurações do elemento raiz em telas médias */
+        font-size: 50%; /* Diminui a escala tipográfica para caber melhor no layout */
+    }
+    .page { /* Ajustes no container principal em telas médias */
+        max-width: 50%; /* Limita a largura máxima para evitar ocupar toda a tela */
+        max-height: 500px; /* Limita a altura máxima para preservar o layout */
+    }
+}
+
+@media (max-width: 750px) { /* Regras responsivas para telas até 750px (tablets/celulares grandes) */
+    html { /* Altera tipografia na raiz */
+        font-size: 85%; /* Aumenta levemente para melhorar a leitura nesse breakpoint */
+    }
+
+    .page { /* Ajustes do container principal */
+        padding: 3rem; /* Reduz o espaçamento interno para aproveitar melhor a área útil */
+        border-radius: 15px; /* Bordas um pouco menos arredondadas para harmonia visual */
+        max-width: 610px; /* Limita a largura máxima para manter legibilidade */
+    }
+}
+
+@media (max-width: 550px) { /* Regras responsivas para celulares pequenos */
+    html { /* Tipografia base em telas pequenas */
+        font-size: 60%; /* Reduz tipografia para caber confortavelmente na tela */
+    }
+
+    h1 { /* Título principal em telas pequenas */
+        text-align: center; /* Centraliza o texto para melhor apresentação em telas estreitas */
+    }
+
+    .page { /* Container principal em telas pequenas */
+        max-height: 80%; /* Evita que o container ocupe altura excessiva */
+        padding: 2rem; /* Reduz o espaçamento interno para manter proporções */
+        border-radius: 10px; /* Bordas ainda mais sutis para pequenas telas */
+        max-width: 300px; /* Limita a largura máxima para não ultrapassar a tela */
+    }
+}
+
+html { /* Elemento raiz do documento */
+    width: 100%; /* Garante que ocupe 100% da largura da janela */
+    height: 80%; /* Define altura relativa da área útil do documento */
+}
+
+body { /* Corpo do documento, área visível principal */
+    display: flex; /* Ativa flexbox para centralização do conteúdo */
+    align-items: center; /* Alinha verticalmente o conteúdo no centro */
+    justify-content: center; /* Alinha horizontalmente o conteúdo no centro */
+    padding: 5rem 3rem; /* Espaçamento externo para dar “respiro” ao conteúdo */
+    height: 100%; /* Faz o body ocupar toda a altura disponível do html */
+    background-image: url("https://github.com/Toshio-Fatori/Feliz_Pascoa/blob/main/background.png?raw=true"); /* Define imagem de fundo temática */
+    background-size: cover; /* Faz a imagem cobrir toda a área de fundo sem distorcer */
+    background-position: center; /* Centraliza a imagem de fundo na tela */
+    animation: bg-pan 25s linear infinite; /* Anima levemente o plano de fundo para dar sensação de vida contínua */
+	overflow: hidden; /* Evita barra de rolagem com confetes/partículas saindo da viewport */
+}
+
+h1 {     /* Estilo base do título h1 genérico */
+    font-size: 4rem; /* Define tamanho padrão do título em telas amplas */
+}
+
+.page { /* Container cartão central que segura o conteúdo */
+    height: 70%; /* Define altura relativa ocupada pelo bloco */
+    max-width: 650px; /* Trava a largura máxima para boa leitura */
+    display: flex; /* Usa flexbox para organizar os elementos filhos */
+    align-items: center; /* Centraliza os filhos verticalmente */
+    justify-content: space-around; /* Distribui espaço uniformemente entre os filhos */
+    flex-direction: column; /* Empilha os filhos verticalmente */
+    padding: 3rem; /* Espaçamento interno confortável */
+    background-color: #faf9e7; /* Cor de fundo clara e suave tipo “papel” */
+    border-radius: 20px; /* Bordas arredondadas para estética amigável */
+    overflow-x: auto; /* Evita estouro horizontal em conteúdos maiores */
+    position: relative; /* Base para posicionar elementos decorativos absolutos internos */
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15); /* Sombra difusa para profundidade */
+    animation: card-in 900ms cubic-bezier(.2,.8,.2,1) both, /* Animação de entrada suave do cartão */
+               card-breathe 6s ease-in-out infinite 1.2s; /* Pulso sutil contínuo para dar vida */
+    backdrop-filter: blur(0.5px); /* Leve desfoque do fundo para suavidade (onde suportado) */
+    transition: transform 400ms ease, box-shadow 400ms ease; /* Suaviza transformações e sombra em interações */
+}
+
+.page:hover { /* Estado ao passar o mouse sobre o cartão */
+    transform: translateY(-6px) scale(1.01); /* Leve elevação e zoom para sensação tátil */
+    box-shadow: 0 28px 70px rgba(0,0,0,0.18); /* Acentua a sombra para realçar o hover */
+}
+
+.decor { /* Camada que contém partículas decorativas flutuantes */
+    position: absolute; /* Permite posicionar livremente dentro do cartão */
+    inset: 0; /* Ocupa toda a área do container .page */
+    pointer-events: none; /* Evita capturar cliques, mantendo interações no conteúdo */
+    overflow: hidden; /* Esconde partículas que saem dos limites do cartão */
+	z-index: 0; /* Garante que partículas fiquem atrás do conteúdo principal */
+}
+
+.sparkle { /* Elementos decorativos individuais (partículas) */
+    position: absolute; /* Posicionamento independente dentro da área da .decor */
+    width: 10px; /* Largura padrão da partícula */
+    height: 10px; /* Altura padrão da partícula (quadrada) */
+    background: radial-gradient(circle, #ffefd5 0%, #ffd1dc 60%, rgba(255,255,255,0) 70%); /* Gradiente suave lembrando confete */
+    border-radius: 50%; /* Forma circular */
+    filter: blur(0.3px); /* Leve desfoque para suavizar as bordas */
+    opacity: 0.9; /* Quase opaco para aparecer bem sobre o fundo */
+    animation: float 8s ease-in-out infinite; /* Animação de flutuação contínua */
+}
+
+.sparkle.s1 { top: 10%; left: 12%; animation-duration: 7.5s; animation-delay: 0.2s; } /* Partícula 1: posição e tempo próprios */
+.sparkle.s2 { top: 30%; left: 85%; animation-duration: 9s; animation-delay: 0.6s; } /* Partícula 2: variação de flutuação */
+.sparkle.s3 { top: 65%; left: 8%;  animation-duration: 8.6s; animation-delay: 1.0s; } /* Partícula 3: variação de posição */
+.sparkle.s4 { top: 78%; left: 70%; animation-duration: 7.2s; animation-delay: 0.4s; } /* Partícula 4: variação de tempo */
+.sparkle.s5 { top: 18%; left: 58%; animation-duration: 10s; animation-delay: 1.4s; } /* Partícula 5: mais lenta */
+.sparkle.s6 { top: 50%; left: 42%; animation-duration: 8.8s; animation-delay: 0.9s; } /* Partícula 6: balanço central */
+
+.title { /* Estilização do título principal “Feliz Páscoa!” */
+    /*font-family: "Playwrite RO", cursive;*/ /* Alternativa de fonte comentada que pode ser habilitada depois */
+    font-family: "Dancing Script", cursive; /* Fonte de destaque cursiva para clima festivo */
+    /*color: #e4ce06;*/ /* Cor antiga comentada para referência */
+    color: #5e2a2a; /* Marrom quente remetendo a chocolate/Páscoa */
+    font-size: 6rem; /* Tamanho expressivo do título para impacto visual */
+    line-height: 1.1; /* Ajusta espaçamento vertical entre linhas (segurança para quebras) */
+    text-align: center; /* Centraliza o título dentro do container */
+    text-shadow: 0 2px 0 rgba(0,0,0,0.06); /* Sombra suave para reforçar legibilidade */
+    animation: title-in 1000ms cubic-bezier(.2,.8,.2,1) 150ms both, /* Entrada com leve salto e fade */
+               title-glow 3.8s ease-in-out infinite 1.4s; /* Brilho pulsante contínuo nas letras */
+    will-change: transform, opacity, text-shadow; /* Indica ao browser os atributos que mudam, otimizando renderização */
+    background-image: linear-gradient(92deg, #5e2a2a 0%, #a45a2a 40%, #5e2a2a 80%); /* Gradiente sutil para efeito de “chocolate reluzente” */
+    -webkit-background-clip: text; /* Usa o gradiente como textura do texto (compatibilidade WebKit) */
+    background-clip: text; /* Garante o recorte do background no texto */
+    -webkit-text-fill-color: transparent; /* Torna a cor do texto transparente para revelar o gradiente */
+	position: relative; /* Cria um contexto para elevação com z-index */
+	z-index: 2; /* Mantém o título acima de ovos/partículas */
+}
+
+/* ===== Animações (keyframes) ===== */
+@keyframes bg-pan { /* Move lentamente o plano de fundo para criar sensação de profundidade */
+    0% { background-position: 50% 50%; } /* Começa centralizado */
+    50% { background-position: 48% 52%; } /* Desloca pouco na metade do ciclo */
+    100% { background-position: 50% 50%; } /* Retorna ao ponto inicial para loop perfeito */
+}
+
+@keyframes card-in { /* Animação de entrada do cartão central */
+    0% { transform: translateY(24px) scale(0.98); opacity: 0; } /* Inicia levemente abaixo e menor, invisível */
+    60% { transform: translateY(-6px) scale(1.005); opacity: 1; } /* Passa um pouco do ponto para dar elasticidade */
+    100% { transform: translateY(0) scale(1); opacity: 1; } /* Assenta na posição final natural */
+}
+
+@keyframes card-breathe { /* Pulso sutil de “respiração” do cartão */
+    0% { box-shadow: 0 20px 60px rgba(0,0,0,0.14); } /* Sombra inicial */
+    50% { box-shadow: 0 24px 68px rgba(0,0,0,0.18); } /* Sombra ligeiramente mais intensa no meio */
+    100% { box-shadow: 0 20px 60px rgba(0,0,0,0.14); } /* Volta ao estado inicial */
+}
+
+@keyframes float { /* Flutuação vertical com leve oscilação horizontal nas partículas */
+    0%   { transform: translate(0, 0) scale(1); opacity: 0.85; } /* Posição inicial, quase opaca */
+    25%  { transform: translate(6px, -18px) scale(1.05); opacity: 1; } /* Sobe e desloca um pouco para a direita */
+    50%  { transform: translate(-6px, -32px) scale(0.95); opacity: 0.9; } /* Continua subindo e vai um pouco à esquerda */
+    75%  { transform: translate(4px, -18px) scale(1.02); opacity: 1; } /* Desce um pouco e recentraliza suavemente */
+    100% { transform: translate(0, 0) scale(1); opacity: 0.85; } /* Retorna ao ponto inicial para loop contínuo */
+}
+
+@keyframes title-in { /* Entrada do título com leve “bounce” e fade */
+    0% { transform: translateY(16px) scale(0.96) rotate(0deg); opacity: 0; letter-spacing: 0.5px; } /* Começa abaixo e menor */
+    60% { transform: translateY(-6px) scale(1.015) rotate(0.2deg); opacity: 1; letter-spacing: 1.5px; } /* Ultrapassa para dar elasticidade */
+    100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; letter-spacing: 0.8px; } /* Assenta natural */
+}
+
+@keyframes title-glow { /* Brilho pulsante e cintilante no texto do título */
+    0%   { text-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 0 0px rgba(164,90,42,0.0); } /* Quase sem brilho */
+    25%  { text-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 0 12px rgba(164,90,42,0.35); } /* Brilho aumenta */
+    50%  { text-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 0 18px rgba(164,90,42,0.55); } /* Brilho máximo */
+    75%  { text-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 0 10px rgba(164,90,42,0.30); } /* Brilho reduz */
+    100% { text-shadow: 0 2px 0 rgba(0,0,0,0.06), 0 0 0px rgba(164,90,42,0.0); } /* Retorna ao mínimo */
+}
+
+/* ===== Ovinhos decorativos ===== */
+.eggs { /* Faixa decorativa de ovos posicionada sobre o cartão */
+	position: absolute; /* Permite posicionar dentro do .page de forma independente */
+	inset: 0; /* Ocupa toda a área do container .page */
+	pointer-events: none; /* Não interfere em cliques do usuário */
+	z-index: 1; /* Fica abaixo do título, acima do fundo */
+}
+
+.egg { /* Forma básica do ovo criada com border-radius e gradientes */
+	position: absolute; /* Posicionamento livre dentro de .eggs */
+	width: 56px; /* Largura padrão do ovo */
+	height: 72px; /* Altura padrão do ovo (oval) */
+	border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; /* Curvatura que lembra ovos */
+	box-shadow: inset 0 6px 10px rgba(0,0,0,0.08); /* Sombra interna para volume */
+	animation: egg-bob 5.6s ease-in-out infinite; /* Animação de flutuação suave */
+	filter: drop-shadow(0 8px 10px rgba(0,0,0,0.12)); /* Sombra projetada para profundidade */
+}
+
+.egg.e1 { /* Ovo 1: canto esquerdo superior com listras rosadas */
+	top: 10%; /* Posição vertical do ovo 1 */
+	left: 8%; /* Posição horizontal do ovo 1 */
+	background:
+		repeating-linear-gradient(135deg, rgba(255,192,203,0.55) 0 8px, rgba(255,255,255,0.0) 8px 16px), /* Listras diagonais rosadas */
+		radial-gradient(circle at 50% 30%, #ffe6ec, #ffd1dc 70%); /* Base do ovo com gradiente suave */
+	transform: rotate(-8deg); /* Rotação sutil para dinamismo */
+	animation-delay: .2s; /* Pequeno atraso para desincronizar a flutuação */
+}
+
+.egg.e2 { /* Ovo 2: canto direito inferior com listras amarelas */
+	bottom: 8%; /* Posição vertical relativa ao fundo */
+	right: 10%; /* Posição horizontal relativa à direita */
+	background:
+		repeating-linear-gradient(45deg, rgba(255,230,150,0.6) 0 7px, rgba(255,255,255,0.0) 7px 14px), /* Listras diagonais amarelas */
+		radial-gradient(circle at 50% 30%, #fff4cc, #ffd27a 70%); /* Base amarelada suave */
+	transform: rotate(10deg); /* Rotação sutil oposta à do ovo 1 */
+	animation-delay: .6s; /* Atraso diferente para movimento mais orgânico */
+}
+
+.egg.e3 { /* Ovo 3: reposicionado para não cobrir o texto */
+	bottom: 10%; /* Posição próxima ao rodapé do cartão */
+	left: 6%; /* Posição mais à esquerda, fora da área do título */
+	width: 42px; /* Ovo menor em largura */
+	height: 54px; /* Ovo menor em altura */
+	background:
+		repeating-linear-gradient(160deg, rgba(170,220,255,0.55) 0 7px, rgba(255,255,255,0.0) 7px 14px), /* Listras azuladas */
+		radial-gradient(circle at 50% 30%, #e9f6ff, #bfe4ff 70%); /* Base azul clara */
+	transform: rotate(-3deg); /* Rotação sutil */
+	animation-delay: 1.1s; /* Atraso maior para diversidade do movimento */
+}
+
+@keyframes egg-bob { /* Animação de “balanço” dos ovos */
+	0% { transform: translateY(0) rotate(var(--rot, 0deg)); } /* Posição inicial */
+	50% { transform: translateY(-8px) rotate(calc(var(--rot, 0deg) + 1.5deg)); } /* Sobe e inclina levemente */
+	100% { transform: translateY(0) rotate(var(--rot, 0deg)); } /* Retorna ao ponto inicial */
+}
+
+/* Esconde ovos no mobile muito estreito para evitar sobreposição */
+@media (max-width: 420px) {
+	.eggs { display: none; } /* Remove decoração para priorizar leitura do título */
+}
+
+/* ===== Confetes (gerados via JS) ===== */
+.confetti { /* Peça individual de confete que cai/voa após explosão */
+	position: fixed; /* Fixa na janela para não deslocar com rolagem */
+	left: 50%; /* Posição inicial padrão (ajustada via JS) */
+	top: 30%; /* Posição inicial padrão (ajustada via JS) */
+	width: 10px; /* Largura do confete */
+	height: 14px; /* Altura do confete (retângulo pequeno) */
+	background: hsl(var(--confetti-hue, 35) 90% 62%); /* Cor em matiz quente controlada via variável */
+	transform: translate(-50%, -50%) rotate(var(--confetti-rot, 0deg)) scale(var(--confetti-scale, 1)); /* Aplica rotação e escala iniciais */
+	border-radius: 2px; /* Cantos levemente arredondados */
+	animation: confetti-fall 2.2s cubic-bezier(.2,.8,.2,1) forwards, /* Movimento geral de queda/voo */
+	           confetti-spin 1.2s linear infinite; /* Rotação contínua para realismo */
+	pointer-events: none; /* Não bloqueia interações do usuário */
+	opacity: 0.95; /* Quase opaco para boa visibilidade */
+}
+
+@keyframes confetti-fall { /* Movimento de deslocamento do confete */
+	0% { transform: translate(-50%, -50%) rotate(var(--confetti-rot, 0deg)) scale(var(--confetti-scale, 1)); } /* Estado inicial */
+	100% { transform: translate(calc(-50% + var(--confetti-dx, 0px)), calc(-50% + var(--confetti-dy, 0px))) rotate(calc(var(--confetti-rot, 0deg) + 480deg)) scale(calc(var(--confetti-scale, 1) * 0.96)); } /* Estado final com deslocamento aleatório */
+}
+
+@keyframes confetti-spin { /* Anima a rotação para dar vida ao confete */
+	0% { filter: brightness(1); } /* Brilho normal no início */
+	50% { filter: brightness(1.25); } /* Brilho aumenta no meio do ciclo */
+	100% { filter: brightness(1); } /* Retorna ao normal no fim */
+}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Pré-conexão para otimizar o carregamento das fontes Google -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Pré-conexão ao domínio de fontes estáticas com CORS habilitado -->
+    <link href="https://fonts.googleapis.com/css2?family=Delius&display=swap" rel="stylesheet"> <!-- Fonte "Delius" para texto geral -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Pacifico&family=Playwrite+RO:wght@100..400&display=swap"
+        rel="stylesheet"> <!-- Conjunto de fontes de destaque para o título com variações de peso -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ajuste responsivo para tamanhos de tela variados -->
+</head> <!-- Fim do cabeçalho -->
+<body> <!-- Corpo visível da página -->
+    <div class="page"> <!-- Container central da página, onde o conteúdo principal fica posicionado -->
+        <div class="decor"> <!-- Camada decorativa com partículas/elementos flutuantes para enriquecer o visual -->
+            <span class="sparkle s1"></span> <!-- Partícula 1 com posição/anim. específicas -->
+            <span class="sparkle s2"></span> <!-- Partícula 2 com posição/anim. específicas -->
+            <span class="sparkle s3"></span> <!-- Partícula 3 com posição/anim. específicas -->
+            <span class="sparkle s4"></span> <!-- Partícula 4 com posição/anim. específicas -->
+            <span class="sparkle s5"></span> <!-- Partícula 5 com posição/anim. específicas -->
+            <span class="sparkle s6"></span> <!-- Partícula 6 com posição/anim. específicas -->
+        </div> <!-- Fim da camada decorativa -->
+		<h1 id="title" class="title"> </h1> <!-- Título principal com animações e destaque visual -->
+		<div class="eggs"> <!-- Container de ovinhos decorativos com animação de flutuação -->
+			<span class="egg e1"></span> <!-- Ovo 1 com paleta suave e listras -->
+			<span class="egg e2"></span> <!-- Ovo 2 com paleta complementar -->
+			<span class="egg e3"></span> <!-- Ovo 3 menor para variação e profundidade -->
+		</div> <!-- Fim do container de ovinhos -->
+        </div> <!-- Fim do container .page interno fechado por engano (mantido para não quebrar estrutura existente) -->
+    </div> <!-- Fim do container principal da página -->
+	<script> /* Bloco de script para efeitos interativos do título e confetes */
+		const titleEl = document.getElementById('title'); /* Seleciona o elemento do título pelo id para manipulação */
+		const message = 'Feliz Páscoa!'; /* Mensagem a ser “digitada” (somente texto, sem emojis) */
+		const typeSpeedMs = 90; /* Velocidade (em ms) entre a aparição de cada caractere */
+		let charIndex = 0; /* Índice do caractere atual para controle da digitação */
+
+		function typeNextChar() { /* Função que digita o próximo caractere e aplica microanimação */
+			if (charIndex <= message.length) { /* Verifica se ainda há caracteres a serem digitados */
+				const visibleText = message.slice(0, charIndex); /* Extrai a parte já “digitada” da mensagem */
+				titleEl.textContent = visibleText; /* Atualiza o conteúdo do título com a parte visível */
+				titleEl.style.setProperty('--twist', (Math.sin(charIndex * 0.6) * 0.3).toString()); /* Calcula leve torção para efeito sutil */
+				charIndex++; /* Avança o índice para o próximo caractere */
+				setTimeout(typeNextChar, typeSpeedMs); /* Agenda a próxima “batida” de digitação */
+			}
+		} /* Fim da função de digitação */
+
+		function burstConfetti(x, y) { /* Gera confetes com base na posição (x, y) da tela */
+			const total = 28; /* Quantidade total de confetes por explosão para volume satisfatório */
+			for (let i = 0; i < total; i++) { /* Loop que cria cada peça de confete individualmente */
+				const c = document.createElement('span'); /* Cria um elemento span para representar um confete */
+				c.className = 'confetti'; /* Aplica a classe com estilos e animações do confete */
+				c.style.left = (x || window.innerWidth / 2) + 'px'; /* Define a posição horizontal inicial (centro por padrão) */
+				c.style.top = (y || window.innerHeight / 3) + 'px'; /* Define a posição vertical inicial (um terço por padrão) */
+				c.style.setProperty('--confetti-hue', Math.floor(20 + Math.random() * 60)); /* Define cor variando em torno de tons quentes */
+				c.style.setProperty('--confetti-rot', (Math.random() * 360) + 'deg'); /* Define rotação inicial aleatória */
+				c.style.setProperty('--confetti-scale', (0.8 + Math.random() * 0.8).toString()); /* Define tamanho relativo aleatório */
+				c.style.setProperty('--confetti-dx', ((Math.random() - 0.5) * 280) + 'px'); /* Deslocamento horizontal final aleatório */
+				c.style.setProperty('--confetti-dy', ((Math.random() - 0.2) * 420) + 'px'); /* Deslocamento vertical final aleatório */
+				document.body.appendChild(c); /* Adiciona o confete ao documento para começar a animação */
+				setTimeout(() => c.remove(), 2200); /* Remove o elemento após a animação para evitar acúmulo */
+			}
+		} /* Fim da função de confete */
+
+		window.addEventListener('load', () => { /* Aguarda o carregamento da janela para iniciar efeitos */
+			typeNextChar(); /* Inicia a digitação do título automaticamente ao carregar */
+			burstConfetti(); /* Dispara uma explosão inicial de confetes para celebrar */
+		}); /* Fim do listener de carregamento */
+
+		window.addEventListener('click', (ev) => { /* Escuta cliques na janela para interatividade do usuário */
+			burstConfetti(ev.clientX, ev.clientY); /* Dispara confetes na posição clicada para feedback divertido */
+		}); /* Fim do listener de clique */
+	</script> <!-- Fim do bloco de script -->
+</body> <!-- Fim do corpo -->
+</html> <!-- Fim do documento HTML -->
